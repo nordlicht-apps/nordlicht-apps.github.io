@@ -73,22 +73,43 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 0}
 .brand{white-space:nowrap}nav .wrap>div{gap:0}
 
 /* motion v1 (top page only) */
-.hero .wrap>div>*{opacity:0;transform:translateY(18px);animation:hin .8s cubic-bezier(.2,.7,.2,1) forwards}
-.hero .wrap>div>*:nth-child(2){animation-delay:.12s}
+.hero .wrap>div:first-child>*{opacity:0;transform:translateY(18px);animation:hin .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.12s}
 @keyframes hin{to{opacity:1;transform:none}}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
 .js .rv.in{opacity:1;transform:none}
 .appcard,.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 @media(hover:hover){.appcard:hover,.card:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(52,235,176,.25)}}
 .js .rv.in.appcard,.js .rv.in.card{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-@media(prefers-reduced-motion:reduce){.hero .wrap>div>*{animation:none;opacity:1;transform:none}.js .rv{opacity:1;transform:none;transition:none}.appcard,.card{transition:none}.appcard:hover,.card:hover{transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.hero .wrap>div:first-child>*{animation:none;opacity:1;transform:none}.js .rv{opacity:1;transform:none;transition:none}.appcard,.card{transition:none}.appcard:hover,.card:hover{transform:none}html{scroll-behavior:auto}}
+
+/* aurora hero v2 */
+.hero{isolation:isolate}
+.au{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.au i{position:absolute;left:-30%;width:160%;height:16px;border-radius:99px;filter:blur(7px);opacity:0;transform:rotate(-14deg) translateX(-12%);animation:aus 9s ease-in-out infinite}
+.au i:nth-child(1){top:18%;background:linear-gradient(90deg,transparent,#34ebb0,transparent)}
+.au i:nth-child(2){top:34%;height:26px;background:linear-gradient(90deg,transparent,#8a74f0,transparent);animation-delay:1.8s;animation-duration:11s}
+.au i:nth-child(3){top:52%;background:linear-gradient(90deg,transparent,#46c8dc,transparent);animation-delay:3.4s}
+.au i:nth-child(4){top:70%;height:10px;background:linear-gradient(90deg,transparent,#34ebb0,transparent);animation-delay:5.2s;animation-duration:12s}
+@keyframes aus{0%{opacity:0;transform:rotate(-14deg) translateX(-14%)}25%{opacity:.55}75%{opacity:.4}100%{opacity:0;transform:rotate(-14deg) translateX(14%)}}
+.fl{display:none}
+@media(min-width:821px){
+.hero .wrap.one{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.fl{display:block;position:relative;height:420px}
+.fl img{position:absolute;width:190px;height:auto;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px var(--line);opacity:0;animation:fin 1s cubic-bezier(.2,.7,.2,1) forwards,flt 7s ease-in-out infinite}
+.fl img:nth-child(1){left:6%;top:30px;rotate:-6deg;animation-delay:.5s,1.5s}
+.fl img:nth-child(2){left:44%;top:0;rotate:5deg;animation-delay:.8s,2.2s}
+}
+@keyframes fin{from{opacity:0;margin-top:40px}to{opacity:1;margin-top:0}}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@media(prefers-reduced-motion:reduce){.au i{animation:none;opacity:.25}.fl img{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="brand" href="/de/">Nordlicht <span>Apps</span></a><div><a class="l" href="#apps">Apps</a><a class="l" href="#values">Datenschutz</a><span class="lsw" aria-label="Language"><a href="/" hreflang="en">EN</a> · <span class="cur">DE</span> · <a href="/es/" hreflang="es">ES</a></span></div></div></nav>
-<header class="hero"><div class="wrap one"><div>
+<header class="hero"><div class="au" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap one"><div>
 <h1>Kleine Apps.<br><em>Deine Daten bleiben deine.</em></h1>
-<p class="lead">Nordlicht Apps Studio entwickelt kleine, klare Android-Apps, die deine Daten auf dem Gerät lassen. Keine Werbung, keine Konten, kein Tracking. Für Europa gemacht.</p></div></div></header>
+<p class="lead">Nordlicht Apps Studio entwickelt kleine, klare Android-Apps, die deine Daten auf dem Gerät lassen. Keine Werbung, keine Konten, kein Tracking. Für Europa gemacht.</p></div><div class="fl" aria-hidden="true"><img src="/assets/abovio-de-home.jpg" alt="" width="190"><img src="/assets/pagetto-de-home.jpg" alt="" width="190"></div></div></header>
 <section id="apps"><div class="wrap"><h2>Unsere Apps</h2><p class="sub">Zwei Apps, eine Idee: eine Aufgabe gut lösen und dabei privat bleiben.</p>
 <div class="apps">
 <a class="appcard" href="/abovio/de/"><div class="ah"><img src="/assets/abovio-icon.png" alt="Abovio app icon" width="72" height="72"><div><h3>Abovio</h3><span>Abos verwalten</span></div></div><p>Sieh, was du jeden Monat zahlst, und lass dich vor jeder Verlängerung erinnern. Bis zu 5 Abos kostenlos.</p><img class="ph" src="/assets/abovio-de-home.jpg" alt="Abovio" loading="lazy"><span class="more">Mehr erfahren →</span><span class="soon2">Bald bei Google Play</span></a>
