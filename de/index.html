@@ -71,6 +71,17 @@ nav .wrap>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:fle
 .hero .wrap.one h1{margin-top:0}
 footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 0}
 .brand{white-space:nowrap}nav .wrap>div{gap:0}
+
+/* motion v1 (top page only) */
+.hero .wrap>div>*{opacity:0;transform:translateY(18px);animation:hin .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .wrap>div>*:nth-child(2){animation-delay:.12s}
+@keyframes hin{to{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .rv.in{opacity:1;transform:none}
+.appcard,.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(hover:hover){.appcard:hover,.card:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(52,235,176,.25)}}
+.js .rv.in.appcard,.js .rv.in.card{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(prefers-reduced-motion:reduce){.hero .wrap>div>*{animation:none;opacity:1;transform:none}.js .rv{opacity:1;transform:none;transition:none}.appcard,.card{transition:none}.appcard:hover,.card:hover{transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -85,5 +96,16 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 0}
 </div></div></section>
 <section id="values"><div class="wrap"><h2>Wofür wir stehen</h2><div class="grid" style="margin-top:28px"><div class="card"><div class="ic">🔒</div><h3>Privat von Grund auf</h3><p>Deine Daten bleiben auf deinem Gerät. Die Apps senden deine Dokumente oder Eingaben nicht an uns.</p></div><div class="card"><div class="ic">🚫</div><h3>Keine Werbung, keine Konten</h3><p>Keine Anmeldung, keine Werbenetzwerke, kein Tracking und keine Analyse.</p></div><div class="card"><div class="ic">🇪🇺</div><h3>Für Europa gemacht</h3><p>Verfügbar auf Deutsch, Englisch und Spanisch, mit Datenschutz nach europäischem Anspruch.</p></div></div></div></section>
 <footer><div class="wrap"><p><a href="/abovio/de/privacy/">Abovio – Datenschutz</a><a href="/pagetto/de/privacy/">Pagetto – Datenschutz</a><a href="/impressum/">Impressum</a><a href="mailto:nordlicht.apps.dev@gmail.com">Kontakt</a></p><p>© 2026 Nordlicht Apps Studio. Google Play ist eine Marke von Google LLC.</p></div></footer>
+<script>
+(function(){var d=document,r=d.documentElement;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+r.classList.add('js');
+var els=d.querySelectorAll('section h2,section .sub,.appcard,.card');
+els.forEach(function(e,i){e.classList.add('rv');var sib=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',(e.classList.contains('appcard')||e.classList.contains('card')?Math.min(sib,3)*0.1:0)+'s')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},6000);
+})();
+</script>
 </body>
 </html>
